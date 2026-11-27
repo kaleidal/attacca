@@ -24,7 +24,7 @@
     primary: "bg-accent text-on-accent hover:brightness-110",
     quiet: "bg-ink-3 text-paper hover:bg-ink-4",
     plain: "text-paper-2 hover:text-paper hover:bg-ink-3",
-    danger: "bg-ink-3 text-[#ff8a75] hover:bg-ink-4",
+    danger: "bg-ink-3 text-danger hover:bg-ink-4",
   };
 </script>
 

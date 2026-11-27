@@ -10,6 +10,7 @@ attacca-engine.workspace = true
 attacca-library.workspace = true
 mpris-server.workspace = true
 ashpd.workspace = true
+futures-util.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
 serde_json.workspace = true

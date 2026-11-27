@@ -40,7 +40,7 @@
         <button
           type="button"
           aria-label="Play {folder.name}"
-          class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px_rgb(0_0_0/0.45)] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 active:scale-90"
+          class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px] shadow-shade/45 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 active:scale-90"
           onclick={(event) => play(folder, event)}
         >
           <Icon name="play" size={18} />

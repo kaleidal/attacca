@@ -65,7 +65,7 @@
         bind:this={rows[index]}
         role="presentation"
         class="group relative grid h-[52px] cursor-grab grid-cols-[28px_minmax(0,2fr)_minmax(0,1.3fr)_56px_32px] items-center gap-4 rounded-xl px-3 {lifted
-          ? 'z-10 cursor-grabbing bg-ink-3 shadow-[0_14px_40px_rgb(0_0_0/0.5)]'
+          ? 'z-10 cursor-grabbing bg-ink-3 shadow-[0_14px_40px] shadow-shade/50'
           : 'transition-colors duration-150 hover:bg-ink-2'}"
         style:transform={lifted ? `translateY(${reorder.lift}px)` : undefined}
         onpointerdown={(event) => reorder.press(event, index)}
@@ -80,7 +80,7 @@
           <div class="flex min-w-0 items-center gap-3">
             <button type="button" aria-label="Play {title(song)}" class="relative shrink-0" onclick={() => onplay(song)}>
               <Cover cover={song.cover} label={title(song)} size={36} />
-              <span class="absolute inset-0 flex items-center justify-center rounded-(--radius-cover) bg-[rgb(14_13_12/0.6)] text-paper opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+              <span class="absolute inset-0 flex items-center justify-center rounded-(--radius-cover) bg-ink/60 text-paper opacity-0 transition-opacity duration-150 group-hover:opacity-100">
                 <Icon name="play" size={14} />
               </span>
             </button>

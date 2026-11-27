@@ -71,7 +71,7 @@
     <div class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-7">
       {#key song.id}
       <div class="aspect-square h-[min(40vh,400px)] min-h-32" in:scale={{ start: 0.94, duration: motion(420), easing: cubicOut }}>
-        <Cover cover={song.cover} label={title(song)} size="fill" large class="rounded-2xl! shadow-[0_32px_90px_rgb(0_0_0/0.6)]" />
+        <Cover cover={song.cover} label={title(song)} size="fill" large class="rounded-2xl! shadow-[0_32px_90px] shadow-shade/60" />
       </div>
       {/key}
       {#key song.id}
@@ -96,7 +96,7 @@
             <Icon name="previous" size={22} />
           </button>
         </div>
-        <button type="button" aria-label={player.state.playing ? "Pause" : "Play"} class="flex size-16 items-center justify-center rounded-full bg-paper text-ink shadow-[0_10px_30px_rgb(0_0_0/0.4)] transition-transform duration-150 hover:scale-105 active:scale-95" onclick={() => player.toggle()}>
+        <button type="button" aria-label={player.state.playing ? "Pause" : "Play"} class="flex size-16 items-center justify-center rounded-full bg-paper text-ink shadow-[0_10px_30px] shadow-shade/40 transition-transform duration-150 hover:scale-105 active:scale-95" onclick={() => player.toggle()}>
           <Icon name={player.state.playing ? "pause" : "play"} size={26} />
         </button>
         <div class="flex items-center gap-1">

@@ -40,7 +40,7 @@
   </div>
   <div class="relative flex-1">
     <svg class="pointer-events-none absolute inset-x-0 top-0 h-40 w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="0" x2="100" y1="50" y2="50" stroke="var(--color-line-strong)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
+      <line x1="0" x2="100" y1="50" y2="50" stroke="var(--line-strong)" stroke-width="0.6" vector-effect="non-scaling-stroke" />
       <path d={curve} fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke" opacity="0.6" />
     </svg>
     <div class="relative grid grid-cols-10">

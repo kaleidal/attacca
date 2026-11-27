@@ -1,5 +1,6 @@
 mod covers;
 mod library;
+mod looks;
 mod playback;
 mod playlists;
 pub mod sound;
@@ -23,6 +24,7 @@ pub struct Songs {
 
 pub fn register(window: SabineWindow) -> SabineWindow {
     let window = library::register(window);
+    let window = looks::register(window);
     let window = playback::register(window);
     let window = playlists::register(window);
     let window = sound::register(window);

@@ -3,10 +3,9 @@
   import { cubicOut } from "svelte/easing";
   import { fly } from "svelte/transition";
   import { motion } from "./lib/motion";
-  import { accentFrom } from "./lib/accent";
   import { events } from "./lib/bindings";
-  import { coverUrl } from "./lib/media";
   import { followOpenedFiles, open } from "./lib/opening";
+  import { looks } from "./lib/looks/looks.svelte";
   import { library } from "./lib/stores/library.svelte";
   import { player } from "./lib/stores/player.svelte";
   import { sound } from "./lib/stores/sound.svelte";
@@ -37,6 +36,7 @@
     library.start(),
     player.start(),
     sound.start(),
+    looks.start(),
     appWindow.controlsOverlay().then(({ left, right }) => {
       document.documentElement.dataset.controls = left || right ? "system" : "page";
     }),
@@ -46,25 +46,6 @@
   events.appFailed(({ message }) => ui.toast(message));
   appWindow.onControlsOverlayChanged(({ left, right }) => {
     document.documentElement.dataset.controls = left || right ? "system" : "page";
-  });
-
-  $effect(() => {
-    const url = coverUrl(player.song?.cover, true);
-    const root = document.documentElement.style;
-    if (!url) {
-      root.removeProperty("--accent");
-      root.removeProperty("--on-accent");
-      return;
-    }
-    void accentFrom(url).then((colours) => {
-      if (!colours) {
-        root.removeProperty("--accent");
-        root.removeProperty("--on-accent");
-        return;
-      }
-      root.setProperty("--accent", colours.accent);
-      root.setProperty("--on-accent", colours.onAccent);
-    });
   });
 
   function typing(target: EventTarget | null) {

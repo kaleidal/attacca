@@ -97,7 +97,7 @@
       : `left:${Math.min(origin, fraction) * 100}%;width:${Math.abs(fraction - origin) * 100}%`}
   ></div>
   <div
-    class="absolute size-3 rounded-full bg-paper shadow-[0_1px_4px_rgb(0_0_0/0.5)] transition-transform {dragging ? 'scale-125' : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100'} {vertical ? 'left-1/2 -translate-x-1/2 translate-y-1/2' : 'top-1/2 -translate-x-1/2 -translate-y-1/2'}"
+    class="absolute size-3 rounded-full bg-paper shadow-[0_1px_4px] shadow-shade/50 transition-transform {dragging ? 'scale-125' : 'scale-0 group-hover:scale-100 group-focus-visible:scale-100'} {vertical ? 'left-1/2 -translate-x-1/2 translate-y-1/2' : 'top-1/2 -translate-x-1/2 -translate-y-1/2'}"
     style={vertical ? `bottom:${fraction * 100}%` : `left:${fraction * 100}%`}
   ></div>
 </div>

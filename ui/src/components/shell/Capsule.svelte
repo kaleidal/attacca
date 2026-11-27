@@ -32,7 +32,7 @@
 {#if song}
   <div
     transition:fly={{ y: 20, duration: motion(260), easing: cubicOut }}
-    class="fixed bottom-5 left-1/2 z-40 flex h-[60px] w-[min(640px,calc(100%-48px))] -translate-x-1/2 items-center gap-3 overflow-hidden rounded-[20px] bg-ink-3 pr-2 pl-2 shadow-[0_18px_50px_rgb(0_0_0/0.55)] [will-change:transform]"
+    class="fixed bottom-5 left-1/2 z-40 flex h-[60px] w-[min(640px,calc(100%-48px))] -translate-x-1/2 items-center gap-3 overflow-hidden rounded-[20px] bg-ink-3 pr-2 pl-2 shadow-[0_18px_50px] shadow-shade/55 [will-change:transform]"
   >
     <button type="button" class="group flex min-w-0 flex-1 items-center gap-3 rounded-2xl text-left" onclick={() => ui.go({ view: "listen" })}>
       {#key song.id}

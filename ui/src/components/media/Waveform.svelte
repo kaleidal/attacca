@@ -1,5 +1,6 @@
 <script lang="ts">
   import { WAVEFORM_RATE, waveform } from "../../lib/media";
+  import { looks } from "../../lib/looks/looks.svelte";
 
   let {
     song,
@@ -82,6 +83,7 @@
   });
 
   $effect(() => {
+    void looks.painted;
     const context = canvas.getContext("2d");
     if (!context) return;
     const ratio = window.devicePixelRatio || 1;
@@ -89,7 +91,7 @@
     const x = (seconds: number) => Math.round((Math.max(0, Math.min(seconds, length)) / length) * canvas.width);
     context.clearRect(0, 0, canvas.width, canvas.height);
     if (!shape) {
-      context.fillStyle = colour("--color-ink-4");
+      context.fillStyle = colour("--ink-4");
       context.fillRect(0, canvas.height / 2 - ratio, canvas.width, ratio * 2);
       return;
     }
@@ -108,10 +110,10 @@
     const played = x(position);
     const first = x(start);
     const last = end === null ? canvas.width : x(end);
-    paint(0, first, colour("--color-ink-4"));
-    paint(first, Math.min(played, last), colour("--color-paper"));
-    paint(Math.max(played, first), last, colour("--color-ink-5"));
-    paint(last, canvas.width, colour("--color-ink-4"));
+    paint(0, first, colour("--ink-4"));
+    paint(first, Math.min(played, last), colour("--paper"));
+    paint(Math.max(played, first), last, colour("--ink-5"));
+    paint(last, canvas.width, colour("--ink-4"));
     if (overlap) {
       const from = x(overlap.from);
       const to = x(overlap.to);
@@ -122,7 +124,7 @@
       context.fillRect(from, 0, Math.max(1, ratio), canvas.height);
     }
     if (hover !== null) {
-      context.fillStyle = colour("--color-paper");
+      context.fillStyle = colour("--paper");
       context.globalAlpha = 0.5;
       context.fillRect(hover * ratio, 0, ratio, canvas.height);
       context.globalAlpha = 1;

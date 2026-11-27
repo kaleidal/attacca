@@ -1,5 +1,5 @@
 /** Picks a lively colour from a cover to tint the interface while it plays. */
-export async function accentFrom(url: string): Promise<{ accent: string; onAccent: string } | null> {
+export async function accentFrom(url: string): Promise<string | null> {
   const image = new Image();
   image.decoding = "async";
   image.src = url;
@@ -22,8 +22,7 @@ export async function accentFrom(url: string): Promise<{ accent: string; onAccen
   }
   if (best.score < 0.12) return null;
   const saturation = Math.min(0.85, Math.max(0.45, best.s));
-  const accent = `hsl(${Math.round(best.h)} ${Math.round(saturation * 100)}% 66%)`;
-  return { accent, onAccent: `hsl(${Math.round(best.h)} 40% 9%)` };
+  return `hsl(${Math.round(best.h)} ${Math.round(saturation * 100)}% 66%)`;
 }
 
 function hsl(r: number, g: number, b: number): [number, number, number] {

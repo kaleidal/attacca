@@ -9,6 +9,7 @@ A music player for files you own, built around one idea: you decide how each son
 - Shapes the sound with a ten-band equalizer, high-pass and low-pass filters and volume matching, globally or per song.
 - Shows a visualizer driven by the mixed output, in five styles with its own colours and intensity.
 - Edits covers for songs, albums and playlists.
+- Comes in five themes with a choice of accent, can take its accent from the playing song's cover, and on Luft can follow the desktop's colours and light or dark style.
 - Shares a playlist as a small `.attacca` file. The other person's own copies of the songs fill it in.
 
 Nothing is uploaded and there is no account. Your edits live beside the library and can always be reset.

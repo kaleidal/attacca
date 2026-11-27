@@ -2,6 +2,8 @@
 
 mod bridge;
 mod events;
+mod kestrel;
+mod looks;
 mod mpris;
 mod player;
 mod portal;
@@ -26,6 +28,7 @@ fn declare_events(window: SabineWindow) -> SabineWindow {
         .bridge_event(&events::VISUAL)
         .bridge_event(&events::DEVICES)
         .bridge_event(&events::FAILED)
+        .bridge_event(&events::PALETTE)
 }
 
 /// Sends the play position to the page ten times a second.
@@ -72,6 +75,7 @@ fn main() {
             }
             state::app().attach(process.bridge_event_emitter());
             mpris::start();
+            kestrel::follow();
             follow_position();
         },
     );

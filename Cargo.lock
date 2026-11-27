@@ -461,6 +461,7 @@ dependencies = [
  "ashpd",
  "attacca-engine",
  "attacca-library",
+ "futures-util",
  "mpris-server",
  "parking_lot 0.13.0",
  "sabine",

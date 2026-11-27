@@ -103,7 +103,7 @@
       <img src={url} alt="" class="absolute inset-0 size-full" draggable="false" />
       <div
         role="presentation"
-        class="absolute cursor-move shadow-[0_0_0_9999px_rgb(14_13_12/0.68)] outline-[1.5px] outline-paper outline-solid"
+        class="absolute cursor-move shadow-[0_0_0_9999px] shadow-ink/68 outline-[1.5px] outline-paper outline-solid"
         style="left:{crop.x * shown.width}px;top:{crop.y * shown.height}px;width:{crop.size * side}px;height:{crop.size * side}px"
         onpointerdown={(event) => begin(event, "move")}
       >

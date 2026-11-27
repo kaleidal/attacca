@@ -11,6 +11,7 @@
 
 <script lang="ts">
   import { WAVEFORM_RATE } from "../../lib/media";
+  import { looks } from "../../lib/looks/looks.svelte";
 
   let {
     peaks,
@@ -58,6 +59,7 @@
   }
 
   $effect(() => {
+    void looks.painted;
     const ratio = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
@@ -68,7 +70,7 @@
     for (const [index, beat] of beats.entries()) {
       if (beat < from || beat > to) continue;
       const x = ((beat - from) / span) * width;
-      context.fillStyle = index % 4 === downbeat ? css("--color-line-strong") : css("--color-line");
+      context.fillStyle = index % 4 === downbeat ? css("--line-strong") : css("--line");
       context.fillRect(Math.round(x), 0, 1, height);
     }
     if (!peaks) return;
@@ -84,7 +86,7 @@
       for (let b = b0; b < b1; b++) peak = Math.max(peak, peaks[b * 2]!);
       const half = Math.max(0.5, (peak / 255) * middle * 0.94);
       const centre = (t0 + t1) / 2;
-      context.fillStyle = centre < start || centre > end ? css("--color-ink-4") : css("--color-paper-2");
+      context.fillStyle = centre < start || centre > end ? css("--ink-4") : css("--paper-2");
       context.fillRect(column * 2, middle - half, 1.4, half * 2);
     }
   });

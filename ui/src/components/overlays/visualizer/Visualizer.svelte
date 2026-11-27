@@ -2,6 +2,7 @@
   import { cubicOut } from "svelte/easing";
   import { fade, scale } from "svelte/transition";
   import { artist, title } from "../../../lib/format";
+  import { looks } from "../../../lib/looks/looks.svelte";
   import { motion } from "../../../lib/motion";
   import { player } from "../../../lib/stores/player.svelte";
   import { ui } from "../../../lib/stores/ui.svelte";
@@ -49,9 +50,9 @@
   });
 
   function paletteFor(colors: Colors, cover: string | null | undefined) {
-    if (colors === "mono") return Promise.resolve(monoPalette());
-    if (colors === "cover" && cover) return coverPalette(cover).catch(accentPalette);
-    return Promise.resolve(accentPalette());
+    if (colors === "mono") return Promise.resolve(monoPalette(canvas));
+    if (colors === "cover" && cover) return coverPalette(cover).catch(() => accentPalette(canvas));
+    return Promise.resolve(accentPalette(canvas));
   }
 
   $effect(() => {
@@ -154,6 +155,7 @@
 <div
   transition:fade={{ duration: motion(220), easing: cubicOut }}
   role="presentation"
+  data-theme={looks.night}
   class="fixed inset-0 z-40 bg-ink {idle ? 'cursor-none' : ''}"
   onpointermove={wake}
   onpointerdown={wake}

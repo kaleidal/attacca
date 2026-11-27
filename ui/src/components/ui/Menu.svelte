@@ -30,14 +30,14 @@
     bind:this={element}
     role="menu"
     transition:scale={{ start: 0.95, duration: motion(120), easing: cubicOut }}
-    class="fixed z-50 min-w-48 rounded-xl bg-ink-4 p-1.5 shadow-[0_16px_48px_rgb(0_0_0/0.6)]"
+    class="fixed z-50 min-w-48 rounded-xl bg-ink-4 p-1.5 shadow-[0_16px_48px] shadow-shade/60"
     style="left:{place.x}px;top:{place.y}px"
   >
     {#each ui.menu.items as item (item.label)}
       <button
         type="button"
         role="menuitem"
-        class="block w-full rounded-lg px-3 py-1.5 text-left text-[13px] transition-colors duration-100 hover:bg-ink-5 {item.danger ? 'text-[#ff8a75]' : 'text-paper'}"
+        class="block w-full rounded-lg px-3 py-1.5 text-left text-[13px] transition-colors duration-100 hover:bg-ink-5 {item.danger ? 'text-danger' : 'text-paper'}"
         onclick={() => {
           close();
           item.action();

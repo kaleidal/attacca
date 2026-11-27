@@ -4,6 +4,7 @@
   import { library } from "../../lib/stores/library.svelte";
   import { ui, type Route, type Section } from "../../lib/stores/ui.svelte";
   import Icon from "../ui/Icon.svelte";
+  import LooksPicker from "./LooksPicker.svelte";
 
   let maximized = $state(appWindow.maximized);
   $effect(() => appWindow.onStateChanged((state) => (maximized = state.maximized)));
@@ -54,6 +55,7 @@
     <button type="button" aria-label="Search" class="no-drag flex h-full w-[46px] items-center justify-center text-paper-2 transition-colors duration-150 hover:bg-ink-3 hover:text-paper" onclick={() => (ui.searching = true)}>
       <Icon name="search" size={17} />
     </button>
+    <LooksPicker />
     <div class="window-controls flex h-full" aria-hidden="true">
       {#each [["minimize", "minimize"], ["maximize", maximized ? "restore" : "maximize"], ["close", "close"]] as [kind, icon] (kind)}
         <span class="flex h-full w-[46px] items-center justify-center text-paper-2 transition-colors duration-150 {kind === 'close' ? 'hover:bg-[#c42b1c] hover:text-white' : 'hover:bg-ink-3 hover:text-paper'}">

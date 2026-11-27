@@ -33,6 +33,10 @@ export const commands = {
 		id: string,
 	}, options?: CallOptions) => invoke<Song | null>("library.song", params, options),
 	librarySongs: (options?: CallOptions) => invoke<Song[]>("library.songs", {}, options),
+	looksGet: (options?: CallOptions) => invoke<LooksState>("looks.get", {}, options),
+	looksSet: (params: {
+		looks: Looks,
+	}, options?: CallOptions) => invoke<null>("looks.set", params, options),
 	playerAudition: (params: {
 		song: string,
 		from: number,
@@ -142,6 +146,7 @@ export const events = {
 	libraryAnalysed: (callback: (payload: string) => void) => listen<string>("library.analysed", callback),
 	libraryChanged: (callback: (payload: LibraryChange) => void) => listen<LibraryChange>("library.changed", callback),
 	libraryScanning: (callback: (payload: Scanning) => void) => listen<Scanning>("library.scanning", callback),
+	looksPalette: (callback: (payload: Palette) => void) => listen<Palette>("looks.palette", callback),
 	playerPosition: (callback: (payload: Position) => void) => listen<Position>("player.position", callback),
 	playerState: (callback: (payload: PlayerState) => void) => listen<PlayerState>("player.state", callback),
 	playerVisual: (callback: (payload: Uint8Array) => void) => listen<Uint8Array>("player.visual", callback),
@@ -222,6 +227,20 @@ export type Listening = {
 	suggestedEnd: number,
 };
 
+/**  How the interface looks. */
+export type Looks = {
+	theme: Theme,
+	/**  A chosen accent as `#rrggbb`; without one, the theme's own. */
+	accent: string | null,
+	/**  Whether the playing song's cover tints the interface. */
+	cover: boolean,
+};
+
+export type LooksState = {
+	looks: Looks,
+	palette: Palette | null,
+};
+
 export type Missing = {
 	title: string,
 	artist: string | null,
@@ -236,6 +255,13 @@ export type Pair = {
 	from: string,
 	to: string,
 	transition: Transition,
+};
+
+/**  The colours Luft's desktop builds from the wallpaper, for its light and dark styles. */
+export type Palette = {
+	pureBlack: boolean,
+	light: { [key in string]: string },
+	dark: { [key in string]: string },
 };
 
 export type PlayerState = {
@@ -348,6 +374,10 @@ export type SoundState = {
 	settings: SoundSettings,
 	devices: DeviceInfo[],
 };
+
+export type Theme = 
+/**  The desktop's light or dark style, in Luft's own colours where it has them. */
+"system" | "ink" | "paper" | "pitch" | "dusk" | "moss";
 
 export type Transition = {
 	kind: TransitionName,

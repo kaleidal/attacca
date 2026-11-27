@@ -112,7 +112,7 @@
   <div class="scroll h-full px-10 pb-32">
     <div class="mx-auto max-w-[1180px]">
     <header class="flex flex-col items-center pt-4 pb-8 text-center">
-      <Cover cover={song.cover} label={title(song)} size={88} class="rounded-xl! shadow-[0_18px_50px_rgb(0_0_0/0.5)]" />
+      <Cover cover={song.cover} label={title(song)} size={88} class="rounded-xl! shadow-[0_18px_50px] shadow-shade/50" />
       <h1 class="display mt-5 max-w-[760px] truncate text-[34px] leading-tight font-semibold">{title(song)}</h1>
       <p class="mt-1 text-[14px] text-paper-3">{artist(song)}{listening?.rhythm ? ` · ${Math.round(listening.rhythm.tempo)} BPM` : ""}{listening ? ` · ${listening.loudness.toFixed(1)} LUFS` : ""}</p>
       <div class="mt-5 flex items-center gap-2">

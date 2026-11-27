@@ -28,17 +28,17 @@ export function coverPalette(cover: string): Promise<Float32Array> {
   return palette;
 }
 
-/** A palette turned from the interface's accent, for songs without a cover. */
-export function accentPalette(): Float32Array {
-  const [hue, saturation, lightness] = toHsl(parseColor(getComputedStyle(document.documentElement).getPropertyValue("--accent")));
+/** A palette turned from the accent the surface wears, for songs without a cover. */
+export function accentPalette(surface: Element): Float32Array {
+  const [hue, saturation, lightness] = toHsl(parseColor(getComputedStyle(surface).getPropertyValue("--accent")));
   return flatten(ACCENT_SHIFTS.map(([turn, saturate, lighten]) => fromHsl([hue + turn, saturation * saturate, lightness * lighten])));
 }
 
 const MONO_LIGHTNESS = [0.82, 0.62, 0.46, 0.7];
 
-/** Greys warmed by the interface's paper colour. */
-export function monoPalette(): Float32Array {
-  const [hue, saturation] = toHsl(parseColor(getComputedStyle(document.documentElement).getPropertyValue("--color-paper")));
+/** Greys warmed by the paper colour the surface wears. */
+export function monoPalette(surface: Element): Float32Array {
+  const [hue, saturation] = toHsl(parseColor(getComputedStyle(surface).getPropertyValue("--paper")));
   return flatten(MONO_LIGHTNESS.map((lightness) => fromHsl([hue, saturation * 0.35, lightness])));
 }
 

@@ -27,11 +27,11 @@
       onkeydown={(event) => event.key === "Enter" && ui.go({ view: "album", key: album.key })}
     >
       <div class="relative">
-        <Cover cover={album.cover} label={album.title} size="fill" large class="rounded-2xl! transition duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_44px_rgb(0_0_0/0.5)] group-active:scale-[0.98]" />
+        <Cover cover={album.cover} label={album.title} size="fill" large class="rounded-2xl! transition duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:shadow-[0_18px_44px] shadow-shade/50 group-active:scale-[0.98]" />
         <button
           type="button"
           aria-label="Play {album.title}"
-          class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px_rgb(0_0_0/0.45)] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 active:scale-90"
+          class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px] shadow-shade/45 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 active:scale-90"
           onclick={(event) => play(album, event)}
         >
           <Icon name="play" size={18} />

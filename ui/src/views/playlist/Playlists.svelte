@@ -48,9 +48,9 @@
       >
         <div class="relative transition-transform duration-300 ease-out-soft group-hover:-translate-y-1 group-active:scale-[0.98]">
           {#if playlist.cover || playlist.covers.length < 4}
-            <Cover cover={playlist.cover ?? playlist.covers[0]} label={playlist.name} size="fill" large class="rounded-2xl! transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgb(0_0_0/0.5)]" />
+            <Cover cover={playlist.cover ?? playlist.covers[0]} label={playlist.name} size="fill" large class="rounded-2xl! transition-shadow duration-300 group-hover:shadow-[0_18px_44px] shadow-shade/50" />
           {:else}
-            <div class="grid aspect-square w-full grid-cols-2 overflow-hidden rounded-2xl transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgb(0_0_0/0.5)]">
+            <div class="grid aspect-square w-full grid-cols-2 overflow-hidden rounded-2xl transition-shadow duration-300 group-hover:shadow-[0_18px_44px] shadow-shade/50">
               {#each playlist.covers.slice(0, 4) as cover (cover)}
                 <Cover {cover} label={playlist.name} size="fill" class="rounded-none!" />
               {/each}
@@ -60,7 +60,7 @@
             <button
               type="button"
               aria-label="Play {playlist.name}"
-              class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px_rgb(0_0_0/0.45)] transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 hover:scale-105 active:scale-90"
+              class="absolute right-2.5 bottom-2.5 flex size-10 translate-y-1 items-center justify-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_6px_20px] shadow-shade/45 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 hover:scale-105 active:scale-90"
               onclick={(event) => play(event, playlist)}
             >
               <Icon name="play" size={18} />
