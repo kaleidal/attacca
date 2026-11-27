@@ -38,7 +38,7 @@
 {#if settings}
   <div class="scroll h-full px-10 pb-32">
     <header class="flex flex-col items-center pt-7 pb-10">
-      <h1 class="display text-[32px] leading-none font-semibold">Sound</h1>
+      <h1 class="display text-[32px] leading-none font-semibold">Settings</h1>
     </header>
 
     <div class="mx-auto flex max-w-[680px] flex-col gap-14">

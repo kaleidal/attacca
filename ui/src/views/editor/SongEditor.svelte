@@ -189,7 +189,7 @@
           <EqualizerPanel equalizer={edits.equalizer ?? { preamp: 0, gains: Array(10).fill(0) }} onchange={(equalizer) => update({ equalizer })} />
           <div class="mt-8"><FiltersPanel filters={edits.filters ?? { highpass: null, lowpass: null }} onchange={(filters) => update({ filters })} /></div>
         {:else}
-          <p class="text-[13px] text-paper-3">This song uses the equalizer and filters from Sound.</p>
+          <p class="text-[13px] text-paper-3">This song uses the equalizer and filters from Settings.</p>
         {/if}
       </section>
     </div>

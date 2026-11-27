@@ -1226,7 +1226,7 @@ checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 [[package]]
 name = "dpi"
 version = "0.1.2"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 
 [[package]]
 name = "dunce"
@@ -3754,8 +3754,8 @@ dependencies = [
 
 [[package]]
 name = "sabine"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "accesskit",
  "accesskit_macos",
@@ -3825,8 +3825,8 @@ dependencies = [
 
 [[package]]
 name = "sabine-bridge"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "serde",
  "serde_json",
@@ -3837,8 +3837,8 @@ dependencies = [
 
 [[package]]
 name = "sabine-dialog"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "bytemuck",
  "glyphon",
@@ -3853,8 +3853,8 @@ dependencies = [
 
 [[package]]
 name = "sabine-host"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "sabine-bridge",
  "sabine-runtime",
@@ -3865,8 +3865,8 @@ dependencies = [
 
 [[package]]
 name = "sabine-platform"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "block2 0.6.2",
  "dispatch2",
@@ -3896,8 +3896,8 @@ dependencies = [
 
 [[package]]
 name = "sabine-runtime"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "bzip2",
  "flate2",
@@ -3905,18 +3905,20 @@ dependencies = [
  "libc",
  "serde",
  "serde_json",
+ "sha1",
  "sha2",
  "tar",
  "thiserror 2.0.21",
  "ureq",
  "windows",
  "zip",
+ "zstd",
 ]
 
 [[package]]
 name = "sabine-service"
-version = "0.97.0"
-source = "git+https://github.com/Lantharos/Sabine?tag=v0.97#6a5a3f6c92d6e89b1486069d3e84b86844436e08"
+version = "0.114.0"
+source = "git+https://github.com/Lantharos/Sabine?tag=v0.114#e952bab9072d624344b0357ba3833a0c7e19cf7a"
 dependencies = [
  "base64",
  "clap",
@@ -4069,6 +4071,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782"
 dependencies = [
  "serde_core",
+]
+
+[[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
 ]
 
 [[package]]
@@ -5797,13 +5810,13 @@ checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
 
 [[package]]
 name = "winit"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "cfg_aliases",
  "cursor-icon",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "libc",
  "raw-window-handle",
  "rustix",
@@ -5822,12 +5835,12 @@ dependencies = [
 
 [[package]]
 name = "winit-android"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "android-activity",
  "bitflags 2.13.2",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "ndk",
  "raw-window-handle",
  "smol_str",
@@ -5837,13 +5850,13 @@ dependencies = [
 
 [[package]]
 name = "winit-appkit"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "block2 0.6.2",
  "dispatch2",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-core-foundation",
@@ -5859,11 +5872,11 @@ dependencies = [
 
 [[package]]
 name = "winit-common"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "block2 0.6.2",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "memmap2",
  "objc2 0.6.5",
  "objc2-core-foundation",
@@ -5876,12 +5889,12 @@ dependencies = [
 
 [[package]]
 name = "winit-core"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "cursor-icon",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "keyboard-types",
  "raw-window-handle",
  "smol_str",
@@ -5890,11 +5903,11 @@ dependencies = [
 
 [[package]]
 name = "winit-orbital"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "libredox",
  "orbclient",
  "raw-window-handle",
@@ -5906,13 +5919,13 @@ dependencies = [
 
 [[package]]
 name = "winit-uikit"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "block2 0.6.2",
  "dispatch2",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "objc2 0.6.5",
  "objc2-core-foundation",
  "objc2-foundation 0.3.2",
@@ -5926,13 +5939,13 @@ dependencies = [
 
 [[package]]
 name = "winit-wayland"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "calloop",
  "cursor-icon",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "foldhash",
  "libc",
  "memmap2",
@@ -5953,14 +5966,14 @@ dependencies = [
 
 [[package]]
 name = "winit-web"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "atomic-waker",
  "bitflags 2.13.2",
  "concurrent-queue",
  "cursor-icon",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "js-sys",
  "pin-project",
  "raw-window-handle",
@@ -5975,12 +5988,12 @@ dependencies = [
 
 [[package]]
 name = "winit-win32"
-version = "0.31.0-beta.3"
-source = "git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1#3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1"
+version = "0.31.0-beta.4"
+source = "git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a#fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a"
 dependencies = [
  "bitflags 2.13.2",
  "cursor-icon",
- "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=3c3c0c3347e9dedfd29a145ebc4bc8c57f181db1)",
+ "dpi 0.1.2 (git+https://github.com/Lantharos/winit?rev=fd7481eb38e1f77cbe92b1dc4c7ce38c0be10b7a)",
  "percent-encoding",
  "raw-window-handle",
  "smol_str",

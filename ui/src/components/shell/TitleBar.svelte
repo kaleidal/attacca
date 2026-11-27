@@ -13,7 +13,7 @@
     { section: "listen", label: "Listen", route: { view: "listen" } },
     { section: "library", label: "Library", route: { view: "songs" } },
     { section: "playlists", label: "Playlists", route: { view: "playlists" } },
-    { section: "sound", label: "Sound", route: { view: "sound" } },
+    { section: "settings", label: "Settings", route: { view: "settings" } },
   ];
 
   const indicator = new Indicator(() => sections.findIndex((entry) => entry.section === ui.section));

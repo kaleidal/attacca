@@ -30,7 +30,7 @@
   import Playlist from "./views/playlist/Playlist.svelte";
   import Playlists from "./views/playlist/Playlists.svelte";
   import Songs from "./views/library/Songs.svelte";
-  import Sound from "./views/Sound.svelte";
+  import Settings from "./views/Settings.svelte";
 
   const ready = Promise.all([
     library.start(),
@@ -95,7 +95,7 @@
       {:else if ui.route.view === "folders"}<Folders path={ui.route.path} />
       {:else if ui.route.view === "playlists"}<Playlists />
       {:else if ui.route.view === "playlist"}<Playlist id={ui.route.id} />
-      {:else if ui.route.view === "sound"}<Sound />
+      {:else if ui.route.view === "settings"}<Settings />
       {:else if ui.route.view === "edit"}<SongEditor song={ui.route.song} next={ui.route.next} context={ui.route.context} />
       {/if}
       </div>

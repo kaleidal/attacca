@@ -22,6 +22,7 @@ Attacca plays the music on your computer and lets you shape how it flows. Trim w
 - Browse by song, album, artist or folder
 - Edit covers and keep them in Attacca or write them into your files
 - A visualizer in five styles
+- Five themes with a choice of accent, or the desktop's own colours on Luft
 - Share playlists, with their transitions, as .attacca files
 """
 keywords = ["music", "player", "playlist", "crossfade", "transitions", "equalizer", "dj", "gapless", "flac"]

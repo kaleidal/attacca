@@ -93,7 +93,7 @@
 <Dialog title={target.type === "playlist" ? "Playlist cover" : target.type === "album" ? "Album cover" : "Song cover"} onclose={() => (ui.coverTarget = null)} width={460}>
   {#if asking}
     <p class="text-[14px] text-paper-2">Write the cover into the song files, or keep it in Attacca and leave the files untouched?</p>
-    <p class="mt-2 text-[12px] text-paper-4">Attacca remembers this. You can change it in Sound and folders.</p>
+    <p class="mt-2 text-[12px] text-paper-4">Attacca remembers this. You can change it in Settings.</p>
     <div class="mt-6 flex justify-end gap-2">
       <Button kind="quiet" disabled={saving} onclick={() => save("attacca")}>Keep in Attacca</Button>
       <Button kind="primary" disabled={saving} onclick={() => save("files")}>Write into files</Button>

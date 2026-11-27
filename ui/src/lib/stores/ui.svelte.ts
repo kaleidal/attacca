@@ -11,10 +11,10 @@ export type Route =
   | { view: "folders"; path: string | null }
   | { view: "playlists" }
   | { view: "playlist"; id: number }
-  | { view: "sound" }
+  | { view: "settings" }
   | { view: "edit"; song: string; next: string | null; context: Context };
 
-export type Section = "listen" | "library" | "playlists" | "sound";
+export type Section = "listen" | "library" | "playlists" | "settings";
 
 const sections: Record<Route["view"], Section> = {
   listen: "listen",
@@ -28,7 +28,7 @@ const sections: Record<Route["view"], Section> = {
   folders: "library",
   playlists: "playlists",
   playlist: "playlists",
-  sound: "sound",
+  settings: "settings",
 };
 
 export type CoverTarget = { type: "song"; id: string } | { type: "album"; key: string } | { type: "playlist"; id: number };
