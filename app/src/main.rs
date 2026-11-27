@@ -29,6 +29,7 @@ fn declare_events(window: SabineWindow) -> SabineWindow {
         .bridge_event(&events::DEVICES)
         .bridge_event(&events::FAILED)
         .bridge_event(&events::PALETTE)
+        .bridge_event(&events::CORNERS)
 }
 
 /// Sends the play position to the page ten times a second.

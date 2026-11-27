@@ -146,6 +146,7 @@ export const events = {
 	libraryAnalysed: (callback: (payload: string) => void) => listen<string>("library.analysed", callback),
 	libraryChanged: (callback: (payload: LibraryChange) => void) => listen<LibraryChange>("library.changed", callback),
 	libraryScanning: (callback: (payload: Scanning) => void) => listen<Scanning>("library.scanning", callback),
+	looksCorners: (callback: (payload: boolean) => void) => listen<boolean>("looks.corners", callback),
 	looksPalette: (callback: (payload: Palette) => void) => listen<Palette>("looks.palette", callback),
 	playerPosition: (callback: (payload: Position) => void) => listen<Position>("player.position", callback),
 	playerState: (callback: (payload: PlayerState) => void) => listen<PlayerState>("player.state", callback),
@@ -239,6 +240,8 @@ export type Looks = {
 export type LooksState = {
 	looks: Looks,
 	palette: Palette | null,
+	/**  Whether the desktop's corners are square. */
+	square: boolean,
 };
 
 export type Missing = {
@@ -259,7 +262,6 @@ export type Pair = {
 
 /**  The colours Luft's desktop builds from the wallpaper, for its light and dark styles. */
 export type Palette = {
-	pureBlack: boolean,
 	light: { [key in string]: string },
 	dark: { [key in string]: string },
 };

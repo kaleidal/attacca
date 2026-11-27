@@ -12,6 +12,8 @@ class LooksStore {
   looks = $state<Looks>({ theme: "ink", accent: null, cover: true });
   palette = $state.raw<Palette | null>(null);
   scheme = $state<Scheme>("dark");
+  /** Whether the desktop's corners are square. */
+  square = $state(false);
   /** Bumps whenever the colours change, so canvases know to repaint. */
   painted = $state(0);
   #systemAccent = $state<string | null>(null);
@@ -21,6 +23,8 @@ class LooksStore {
   theme = $derived<Painted>(this.looks.theme === "system" ? systemTheme(this.scheme, !!this.palette) : this.looks.theme);
   light = $derived(lightThemes.includes(this.theme));
   night = $derived(night(this.theme));
+  /** Following Luft takes its square corners into the interface too. */
+  squared = $derived(this.square && this.looks.theme === "system");
   accent = $derived(
     (this.looks.cover ? this.#coverAccent : null) ??
       this.looks.accent ??
@@ -31,8 +35,10 @@ class LooksStore {
     const [state, appearance] = await Promise.all([commands.looksGet(), system.appearance()]);
     this.looks = state.looks;
     this.palette = state.palette;
+    this.square = state.square;
     this.#follow(appearance);
     events.looksPalette((palette) => (this.palette = palette));
+    events.looksCorners((square) => (this.square = square));
     systemEvents.appearanceChanged((appearance) => this.#follow(appearance));
     $effect.root(() => {
       $effect(() => this.#paintPalette());
@@ -64,6 +70,7 @@ class LooksStore {
   #paint() {
     const root = document.documentElement;
     root.dataset.theme = this.theme;
+    root.toggleAttribute("data-square", this.squared);
     if (this.accent) root.style.setProperty("--chosen-accent", this.accent);
     else root.style.removeProperty("--chosen-accent");
     this.#repainted();

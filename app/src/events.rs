@@ -60,3 +60,4 @@ pub const VISUAL: BridgeEvent<Bytes> = BridgeEvent::new("player.visual");
 pub const DEVICES: BridgeEvent<Vec<DeviceInfo>> = BridgeEvent::new("sound.devices");
 pub const FAILED: BridgeEvent<Failure> = BridgeEvent::new("app.failed");
 pub const PALETTE: BridgeEvent<Palette> = BridgeEvent::new("looks.palette");
+pub const CORNERS: BridgeEvent<bool> = BridgeEvent::new("looks.corners");

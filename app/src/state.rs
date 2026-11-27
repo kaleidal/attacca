@@ -77,6 +77,12 @@ impl App {
         }
     }
 
+    pub fn set_square_corners(&self, square: bool) {
+        if let Some(emitter) = self.emitter.get() {
+            emitter.set_square_corners(square);
+        }
+    }
+
     fn send_bytes(&self, event: &sabine::BridgeEvent<sabine::Bytes>, bytes: &[u8]) {
         if let Some(emitter) = self.emitter.get() {
             emitter.send_bytes(event, bytes);

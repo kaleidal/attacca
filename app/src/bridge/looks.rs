@@ -11,6 +11,8 @@ use crate::state::app;
 struct LooksState {
     looks: Looks,
     palette: Option<Palette>,
+    /// Whether the desktop's corners are square.
+    square: bool,
 }
 
 #[derive(Deserialize, Type)]
@@ -22,6 +24,7 @@ async fn get(_: Nothing) -> Result<LooksState, BridgeError> {
     Ok(LooksState {
         looks: app().library.setting("looks").unwrap_or_default(),
         palette: kestrel::palette().await,
+        square: kestrel::square_corners().await,
     })
 }
 

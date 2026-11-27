@@ -23,7 +23,7 @@ ebur128 = "0.1.11"
 realfft = "3.5.1"
 notify = "9.0.0-rc.9"
 mpris-server = { version = "0.11.0", features = ["tokio"] }
-ashpd = { version = "0.14.0", default-features = false, features = ["tokio", "file_chooser"] }
+ashpd = { version = "0.14.0", default-features = false, features = ["tokio", "file_chooser", "settings"] }
 futures-util = "0.3.34"
 blake3 = "1.8.7"
 rusty-chromaprint = "0.3.0"

@@ -47,21 +47,19 @@ pub async fn palette() -> Option<Palette> {
 }
 
 /// Tells the page whenever the desktop's palette changes, as it does with a new wallpaper.
-pub fn follow() {
-    sabine::async_runtime().spawn(async {
-        let Ok(connection) = Connection::session().await else {
-            return;
-        };
-        let Ok(properties) = Proxy::new(&connection, DESTINATION, PATH, PROPERTIES).await else {
-            return;
-        };
-        let Ok(mut changes) = properties.receive_signal("PropertiesChanged").await else {
-            return;
-        };
-        while changes.next().await.is_some() {
-            if let Some(palette) = read(&connection).await {
-                app().emit(&events::PALETTE, &palette);
-            }
+pub async fn follow() {
+    let Ok(connection) = Connection::session().await else {
+        return;
+    };
+    let Ok(properties) = Proxy::new(&connection, DESTINATION, PATH, PROPERTIES).await else {
+        return;
+    };
+    let Ok(mut changes) = properties.receive_signal("PropertiesChanged").await else {
+        return;
+    };
+    while changes.next().await.is_some() {
+        if let Some(palette) = read(&connection).await {
+            app().emit(&events::PALETTE, &palette);
         }
-    });
+    }
 }
